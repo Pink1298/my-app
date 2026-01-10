@@ -58,6 +58,7 @@ export default function RootLayout() {
 
     if (isAuthenticated) {
       // If user is signed in and is currently in auth group or onboarding, redirect to home
+      // segments is an array of strings. We just check if we are in the auth group or onboarding.
       if (inAuthGroup || inOnboarding || segments.length === 0) {
         router.replace('/(tabs)');
       }
@@ -82,9 +83,12 @@ export default function RootLayout() {
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="(auth)/login" options={{ headerShown: false }} />
-        <Stack.Screen name="onboarding" options={{ headerShown: false }} />
+        <Stack.Screen name="(auth)/login" options={{ headerShown: false, animation: 'fade' }} />
+        <Stack.Screen name="onboarding" options={{ headerShown: false, animation: 'fade' }} />
         <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="hrm" options={{ headerShown: false, animation: 'slide_from_right' }} />
+        <Stack.Screen name="assets" options={{ headerShown: false, animation: 'slide_from_right' }} />
+        <Stack.Screen name="e-office" options={{ headerShown: false, animation: 'slide_from_right' }} />
         <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
       </Stack>
       <StatusBar style="auto" />
